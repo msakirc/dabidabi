@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dabidabi"
+version = "0.1.0"
+description = "Async SQLite engine for KutAI: one shared WAL connection, per-mission write locks, schema and migrations."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Sakir Cimen" }]
+keywords = ["sqlite", "aiosqlite", "asyncio", "database", "migrations", "kutai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Framework :: AsyncIO",
+    "Topic :: Database",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "aiosqlite>=0.19.0",
+    "python-dotenv>=1.0.0",
+    "yazbunu @ git+https://github.com/msakirc/yazbunu.git",
+    "fatih_hoca @ git+https://github.com/msakirc/fatih-hoca.git",  # back-edge (layering debt): init_db calls domain schema — see tests/test_package_layering.py
+    "yalayut @ git+https://github.com/msakirc/yalayut.git",     # back-edge (layering debt): init_db calls domain schema — see tests/test_package_layering.py
+]
+
+[project.urls]
+Homepage = "https://github.com/msakirc/dabidabi"
+Repository = "https://github.com/msakirc/dabidabi"
+Monorepo = "https://github.com/msakirc/kutai/tree/main/packages/db"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Auto-loaded by pytest wherever dabidabi is installed: closes the shared
+# connection + stops orphan aiosqlite worker threads at session end, so the
+# interpreter can exit (see dabidabi/pytest_plugin.py).
+[project.entry-points.pytest11]
+dabidabi = "dabidabi.pytest_plugin"
