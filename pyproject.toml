@@ -7,7 +7,7 @@ name = "dabidabi"
 version = "0.1.0"
 description = "Async SQLite engine for KutAI: one shared WAL connection, per-mission write locks, schema and migrations."
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-PolyForm-Strict-1.0.0"
 authors = [{ name = "Sakir Cimen" }]
 keywords = ["sqlite", "aiosqlite", "asyncio", "database", "migrations", "kutai"]
 classifiers = [
